@@ -1,6 +1,6 @@
 # Text-to-SQL Studio
 
-A high-performance, unified natural language interface to PostgreSQL databases using state-of-the-art LLM pipelines. This repository contains a complete workspace designed to generate, validate, and execute read-only SQL queries on the **ClassicModels** database.
+A high-performance, unified natural language interface to PostgreSQL databases using state-of-the-art LLM pipelines. This repository contains a complete workspace designed to generate, validate, and execute read-only SQL queries on the database.
 
 Features a side-by-side implementation of two different modern AI architectures:
 1. **Rule-Based Prompt Chaining** (powered by OpenAI `gpt-4o-mini`).
@@ -80,9 +80,9 @@ docker-compose up --build -d
 ```
 
 This starts three containers:
-1. **`db`** (PostgreSQL): Running on port `5438`. It is automatically initialized and seeded using `data/seed.sql`.
-2. **`api`** (FastAPI): Running on port `8002`. Exposes the REST API.
-3. **`ui`** (Streamlit): Running on port `8502`. Provides the web dashboard.
+1. **`db`** (PostgreSQL): Running on port. It is automatically initialized and seeded using `data/seed.sql`.
+2. **`api`** (FastAPI): Running on port. Exposes the REST API.
+3. **`ui`** (Streamlit): Running on port. Provides the web dashboard.
 
 > [!NOTE]
 > Database initialization can take a few seconds. The API and UI services will wait until the database health check passes.
@@ -105,18 +105,17 @@ Run the PostgreSQL container standalone to provide the database:
 ```bash
 docker-compose up -d db
 ```
-The database will be available at `localhost:5438` with username `postgres`, password `postgres`, and database name `classicmodels`.
 
 ### 3. Run the FastAPI Server
-Launch the unified backend API service locally on port `8002`:
+Launch the unified backend API service locally on port:
 ```bash
-uvicorn app.api:app --reload --port 8002
+uvicorn app.api:app --reload --port <PORT>
 ```
 
 ### 4. Run the Streamlit Dashboard
-Launch the web interface locally on port `8501`:
+Launch the web interface locally on port:
 ```bash
-streamlit run app/ui.py
+streamlit run app/ui.py --server.port <PORT>
 ```
 
 ---
