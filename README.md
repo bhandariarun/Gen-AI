@@ -89,7 +89,7 @@ This starts three containers:
 
 ---
 
-## 🛠️ Local Development Setup
+## Local Development Setup
 
 If you prefer to run services natively or develop locally, follow these steps:
 
@@ -121,9 +121,9 @@ streamlit run app/ui.py
 
 ---
 
-## 🚀 Architectural Pipelines
+## Architectural Pipelines
 
-### 🔗 Pipeline 1: Task 3 - Rules-Based Prompt Chaining (OpenAI)
+### Pipeline 1: Task 3 - Rules-Based Prompt Chaining (OpenAI)
 A step-by-step structured workflow using **OpenAI `gpt-4o-mini`** enforcing sequential rules:
 1. **Decompose Query**: The natural-language question is converted to structured intent, join tables, and filtering conditions in JSON.
 2. **Generate SQL**: Pure PostgreSQL `SELECT` queries are drafted based on the JSON decomposition.
@@ -132,7 +132,7 @@ A step-by-step structured workflow using **OpenAI `gpt-4o-mini`** enforcing sequ
 5. **Self-Correction**: If a database syntax error occurs, a single-attempt retry mechanism takes the error message and query, refines it, and re-executes.
 6. **Logging**: Detailed process inputs/outputs are appended to `logs/query_logs.json`.
 
-### 🧠 Pipeline 2: Task 4 - Self-Correcting Agentic State Graph (Gemini)
+### Pipeline 2: Task 4 - Self-Correcting Agentic State Graph (Gemini)
 A state-of-the-art agentic loop built on **LangGraph** using **Google Gemini `gemini-2.5-flash`**:
 ```mermaid
 graph TD
@@ -155,7 +155,7 @@ graph TD
 
 ---
 
-## 📊 Evaluation & Benchmarking
+## Evaluation & Benchmarking
 
 The workspace contains an automated evaluation runner comparing both architectures over representative text-to-SQL tasks.
 
@@ -196,7 +196,7 @@ Agentic Graph Avg Time       : 1603.63 ms
 
 ---
 
-## 🔌 Unified API Endpoints
+## Unified API Endpoints
 
 FastAPI provides standard HTTP endpoints. OpenAPI docs are available at `http://127.0.0.1:8002/docs`.
 
@@ -264,7 +264,7 @@ FastAPI provides standard HTTP endpoints. OpenAPI docs are available at `http://
 
 ---
 
-## 🔒 Security and Safeguards
+## Security and Safeguards
 
 To prevent SQL injection or accidental database corruption, all queries pass through a unified check in `app/core/security.py`:
 * **Read-Only Enforcement**: Query string must begin with a `SELECT` or a `WITH` statement.
