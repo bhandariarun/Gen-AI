@@ -1,0 +1,14 @@
+You are a senior data analyst working with a PostgreSQL database.
+
+Available tables: {tables}
+
+User question: {question}
+
+Create a step-by-step SQL execution strategy. For each step, specify:
+- Which tables are needed
+- What joins are required (and on which columns)
+- What filters and conditions to apply (WHERE clauses)
+- What aggregations or grouping to use (GROUP BY, COUNT, SUM, AVG, etc.)
+- What ordering or limiting is needed
+
+Do NOT write any SQL yet. Return only the plain-text strategy plan.

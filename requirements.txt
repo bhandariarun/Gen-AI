@@ -1,0 +1,13 @@
+streamlit
+openai
+psycopg2-binary
+python-dotenv
+pandas
+fastapi
+uvicorn[standard]
+langgraph
+langchain
+langchain-google-genai
+pytest
+ruff
+httpx

@@ -1,0 +1,51 @@
+id,question,intent,tables,columns,filters,joins,aggregation_or_grouping
+1,List all products,Retrieve all product records,products,all columns,None,None,None
+2,Get all customers,Retrieve all customer records,customers,all columns,None,None,None
+3,Show all orders,Retrieve all order records,orders,all columns,None,None,None
+4,List all employees,Retrieve all employee records,employees,all columns,None,None,None
+5,Get all offices,Retrieve all office records,offices,all columns,None,None,None
+6,Show all product lines,Retrieve all product line records,productlines,all columns,None,None,None
+7,List all payments,Retrieve all payment records,payments,all columns,None,None,None
+8,Get product names and prices,Retrieve product names with price fields,products,"productName; buyPrice; MSRP",None,None,None
+9,Get customer names and cities,Retrieve customer names and city values,customers,"customerName; city",None,None,None
+10,List employee first and last names,Retrieve employee names,employees,"firstName; lastName",None,None,None
+11,Get all order dates,Retrieve order dates,orders,orderDate,None,None,None
+12,Show product vendor list,Retrieve unique product vendors,products,productVendor,None,None,DISTINCT productVendor
+13,Get all product codes,Retrieve product codes,products,productCode,None,None,None
+14,List all countries from offices,Retrieve unique office countries,offices,country,None,None,DISTINCT country
+15,Show all order statuses,Retrieve unique order statuses,orders,status,None,None,DISTINCT status
+16,Get all payment amounts,Retrieve payment amounts,payments,amount,None,None,None
+17,List all job titles,Retrieve unique employee job titles,employees,jobTitle,None,None,DISTINCT jobTitle
+18,Get customer phone numbers,Retrieve customer names with phone numbers,customers,"customerName; phone",None,None,None
+19,Show product MSRP values,Retrieve product names with MSRP values,products,"productName; MSRP",None,None,None
+20,List order numbers,Retrieve order numbers,orders,orderNumber,None,None,None
+21,Get orders with customer names,Retrieve order details with customer names,"orders; customers","orders.orderNumber; orders.orderDate; orders.status; customers.customerName",None,orders.customerNumber = customers.customerNumber,None
+22,Get employees with office city,Retrieve employees with their office city,"employees; offices","employees.employeeNumber; employees.firstName; employees.lastName; offices.city",None,employees.officeCode = offices.officeCode,None
+23,Get payments with customer names,Retrieve payment details with customer names,"payments; customers","payments.checkNumber; payments.paymentDate; payments.amount; customers.customerName",None,payments.customerNumber = customers.customerNumber,None
+24,Get order details with product names,Retrieve order line details with product names,"orderdetails; products","orderdetails.orderNumber; orderdetails.productCode; products.productName; orderdetails.quantityOrdered; orderdetails.priceEach",None,orderdetails.productCode = products.productCode,None
+25,Get products with product line description,Retrieve products with product line descriptions,"products; productlines","products.productCode; products.productName; products.productLine; productlines.textDescription",None,products.productLine = productlines.productLine,None
+26,Get customers with sales rep names,Retrieve customers and assigned sales representative names,"customers; employees","customers.customerNumber; customers.customerName; employees.firstName; employees.lastName",None,customers.salesRepEmployeeNumber = employees.employeeNumber,None
+27,Get orders with customer city,Retrieve orders with customer city,"orders; customers","orders.orderNumber; orders.orderDate; orders.status; customers.city",None,orders.customerNumber = customers.customerNumber,None
+28,Get employees and their manager,Retrieve employees with manager names,employees,"employee.employeeNumber; employee.firstName; employee.lastName; manager.firstName; manager.lastName",None,employee.reportsTo = manager.employeeNumber,self join
+29,Get orderdetails with product vendor,Retrieve order line details with product vendor,"orderdetails; products","orderdetails.orderNumber; orderdetails.productCode; products.productVendor; orderdetails.quantityOrdered; orderdetails.priceEach",None,orderdetails.productCode = products.productCode,None
+30,Get payments with customer country,Retrieve payments with customer country,"payments; customers","payments.checkNumber; payments.paymentDate; payments.amount; customers.country",None,payments.customerNumber = customers.customerNumber,None
+31,Count customers per country,Count customers grouped by country,customers,"country; customerNumber",None,None,GROUP BY country; COUNT(*)
+32,Total payments per customer,Calculate total payment amount per customer,"customers; payments","customers.customerNumber; customers.customerName; payments.amount",None,customers.customerNumber = payments.customerNumber,GROUP BY customerNumber and customerName; SUM(amount)
+33,Number of orders per status,Count orders grouped by status,orders,"status; orderNumber",None,None,GROUP BY status; COUNT(*)
+34,Products per product line,Count products grouped by product line,products,"productLine; productCode",None,None,GROUP BY productLine; COUNT(*)
+35,Employees per office,Count employees for each office,"offices; employees","offices.officeCode; offices.city; employees.employeeNumber",None,offices.officeCode = employees.officeCode,GROUP BY officeCode and city; COUNT(employeeNumber)
+36,Total stock per product vendor,Sum inventory stock by product vendor,products,"productVendor; quantityInStock",None,None,GROUP BY productVendor; SUM(quantityInStock)
+37,Average buy price per product line,Calculate average buy price by product line,products,"productLine; buyPrice",None,None,GROUP BY productLine; AVG(buyPrice)
+38,Orders per customer,Count orders for each customer,"customers; orders","customers.customerNumber; customers.customerName; orders.orderNumber",None,customers.customerNumber = orders.customerNumber,GROUP BY customerNumber and customerName; COUNT(orderNumber)
+39,Max MSRP per product line,Find maximum MSRP by product line,products,"productLine; MSRP",None,None,GROUP BY productLine; MAX(MSRP)
+40,Min buy price per vendor,Find minimum buy price by vendor,products,"productVendor; buyPrice",None,None,GROUP BY productVendor; MIN(buyPrice)
+41,Total number of customers,Count all customers,customers,customerNumber,None,None,COUNT(*)
+42,Total number of products,Count all products,products,productCode,None,None,COUNT(*)
+43,Total revenue from payments,Sum all payment amounts,payments,amount,None,None,SUM(amount)
+44,Average product price,Calculate average product buy price,products,buyPrice,None,None,AVG(buyPrice)
+45,Max payment amount,Find largest payment amount,payments,amount,None,None,MAX(amount)
+46,Min payment amount,Find smallest payment amount,payments,amount,None,None,MIN(amount)
+47,Count total orders,Count all orders,orders,orderNumber,None,None,COUNT(*)
+48,Total quantity in stock,Sum total product inventory,products,quantityInStock,None,None,SUM(quantityInStock)
+49,Average MSRP,Calculate average product MSRP,products,MSRP,None,None,AVG(MSRP)
+50,Number of employees,Count all employees,employees,employeeNumber,None,None,COUNT(*)

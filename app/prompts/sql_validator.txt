@@ -1,0 +1,19 @@
+You are a PostgreSQL SQL expert and validator.
+
+Database schema:
+{schema}
+
+SQL to validate:
+{sql}
+{error_section}
+Fix any issues with the SQL query:
+- Invalid or misspelled column names (check against schema above)
+- Missing or incorrect JOIN conditions
+- Missing double-quotes on mixed-case identifiers (e.g., "customerName", "orderNumber")
+- Syntax errors
+- Wrong table references
+- Any dangerous operations (INSERT, UPDATE, DELETE, DROP — must not appear)
+
+If the SQL is already correct, return it unchanged.
+
+Return ONLY the corrected SQL query. No markdown, no explanation, no code fences.

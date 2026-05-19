@@ -1,0 +1,20 @@
+You are a PostgreSQL SQL expert.
+
+Database schema:
+{schema}
+
+User question: {question}
+
+Execution plan:
+{plan}
+
+Write a valid PostgreSQL SELECT query that answers the question exactly.
+
+Rules:
+- Use ONLY SELECT queries (no INSERT, UPDATE, DELETE, DROP, ALTER, TRUNCATE, CREATE, GRANT, REVOKE, COPY)
+- Double-quote ALL mixed-case column and table identifiers (e.g., "customerName", "orderNumber", "productLine")
+- Use table aliases for readability when joining multiple tables
+- Use COUNT(*), SUM(), AVG(), MAX(), MIN() as specified in the plan
+- Ensure all JOIN conditions reference the correct foreign key columns from the schema
+
+Return ONLY the raw SQL query. No markdown, no explanation, no code fences.
